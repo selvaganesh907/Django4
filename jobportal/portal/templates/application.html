@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Job Portal</title>
+
+{% load static %}
+
+<style>
+    body{
+
+font-family:Arial;
+
+background:#f2f2f2;
+
+}
+
+
+nav{
+
+background:#222;
+
+padding:15px;
+
+}
+
+
+nav a{
+
+color:white;
+
+margin:20px;
+
+text-decoration:none;
+
+}
+
+
+h1,h2{
+
+text-align:center;
+
+}
+
+
+
+table{
+
+width:80%;
+
+margin:auto;
+
+border-collapse:collapse;
+
+background:white;
+
+}
+
+
+th{
+
+background:#007bff;
+
+color:white;
+
+}
+
+
+td,th{
+
+padding:12px;
+
+border:1px solid #ccc;
+
+}
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<a href="/">Home</a>
+
+<a href="/employer/">Employer</a>
+
+<a href="/candidate/">Candidate</a>
+
+<a href="/application/">Application</a>
+
+<a href="/admin/">Admin</a>
+
+</nav>
+
+
+
+{% block content %}
+<h2>Job Application Table</h2>
+
+
+<table>
+
+<tr>
+
+<th>Candidate</th>
+
+<th>Employer</th>
+
+<th>Job</th>
+
+<th>Status</th>
+
+</tr>
+
+
+
+{% for a in applications %}
+
+
+<tr>
+
+<td>{{a.candidate}}</td>
+
+<td>{{a.employer}}</td>
+
+<td>{{a.job_title}}</td>
+
+<td>{{a.status}}</td>
+
+</tr>
+
+
+{% endfor %}
+
+
+
+</table>
+{% endblock %}
+
+
+</body>
+
+</html>
